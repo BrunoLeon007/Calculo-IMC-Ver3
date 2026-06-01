@@ -1,2 +1,2 @@
-# Calculo-IMC-Ver3
-Projeto realizado visando calculo IMC - Utilizado as tecnologias HTML, CSS e JS Script
+# Calculo-IMC-Interativo
+Projeto com base no calculo IMC - utilizando as tecnologias HTML, CSS e JS Script

@@ -1,0 +1,253 @@
+/* ==========================================================================
+   ========================================================================== */
+
+:root {
+    --black: #080808;
+    --dark: #111111;
+    --card: #161616;
+    --border: #2a2a2a;
+    --accent: #e8ff00;
+    /* Neon principal */
+    --accent2: #ff4d00;
+    /* Alerta / Obesidade */
+    --success: #00ff66;
+    /* Peso Ideal */
+    --info: #00e5ff;
+    /* Abaixo do peso */
+    --white: #f5f5f5;
+    --muted: #888;
+    --grad: linear-gradient(135deg, #e8ff00 0%, #b8cc00 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 5%;
+}
+
+/* SCROLLBAR - Copiei do StackOverflow para ficar com o visual dark */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+}
+
+/* CONTAINER PRINCIPAL */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--grad);
+}
+
+/* TÍTULOS */
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+
+h1::after {
+    content: '.';
+    color: var(--accent);
+}
+
+/* LAYOUT EM GRID (Duas colunas para telas grandes) */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+/* COLUNA INTERATIVA - FORMULÁRIO */
+.interactive-panel h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: var(--accent);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 20px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(232, 255, 0, 0.1);
+}
+
+/* BOTÃO ESTILIZADO */
+button {
+    width: 100%;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    margin-bottom: 2rem;
+}
+
+button:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+}
+
+/* CARD DO AVATAR / RESULTADO */
+.avatar-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.4s;
+}
+
+.avatar-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(232, 255, 0, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.sketch-image {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.result-text {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* COLUNA DAS TABELAS */
+.tables-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.table-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+th,
+td {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+td {
+    color: var(--white);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* RESPONSIVIDADE - Quebra o grid para 1 coluna se a tela for pequena */
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 1.5rem;
+    }
+}
